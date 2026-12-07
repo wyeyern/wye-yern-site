@@ -277,3 +277,7 @@ p{max-width:58ch}
 .grid6 figcaption{position:absolute;left:.6rem;bottom:.6rem;right:.6rem;background:rgba(14,13,11,.72);backdrop-filter:blur(8px);padding:.3rem .6rem;border-radius:8px;font-size:.8rem}
 @media (max-width:720px){.grid6{grid-template-columns:1fr 1fr}}
 .entries > .trio{grid-column:1/-1;margin-top:0}
+.wide-entry.with-img{grid-template-columns:220px 1fr auto;gap:1.8rem}
+.wide-entry .poster{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:12px;display:block}
+@media (max-width:860px){.wide-entry.with-img{grid-template-columns:160px 1fr}.wide-entry.with-img .nums{grid-column:1/-1}}
+@media (max-width:520px){.wide-entry.with-img{grid-template-columns:1fr}.wide-entry .poster{max-width:260px}}
