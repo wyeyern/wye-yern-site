@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wye Yern Ng | Creative</title>
 <meta name="description" content="Wye Yern Ng, content producer in Sydney and founder of Subtle Asian Network.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -159,6 +157,18 @@
     </div>
   </div>
 </section>
-
+<script>
+// The name's roundness follows the pointer across the hero: sharp on the left, round on the right.
+(function(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var hero = document.querySelector(".hero"), name = hero.querySelector("h1");
+  hero.addEventListener("pointermove", function(e){
+    if (e.pointerType !== "mouse") return;
+    var r = hero.getBoundingClientRect();
+    name.style.setProperty("--rond", Math.round((e.clientX - r.left) / r.width * 100));
+  });
+  hero.addEventListener("pointerleave", function(){ name.style.removeProperty("--rond"); });
+})();
+</script>
 </body>
 </html>

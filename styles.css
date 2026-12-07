@@ -1,3 +1,5 @@
+/* Allo by Josh Puckett, SIL Open Font License 1.1 (fonts/OFL.txt) */
+@font-face{font-family:"Allo";src:url("fonts/AlloVariable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 :root{
   --bg:#0e0d0b;
   --surface:#171613;
@@ -6,8 +8,8 @@
   --accent:#f2d468;
   --glow:#f2955a;
   --line:rgba(244,239,228,.14);
-  --display:"Bricolage Grotesque","Arial Narrow",Impact,sans-serif;
-  --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --display:"Allo",system-ui,sans-serif;
+  --body:"Allo",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){--bg:#0e0d0b;--surface:#171613;--ink:#f4efe4;--muted:#a59f92;--accent:#f2d468;--line:rgba(244,239,228,.14)}
@@ -207,3 +209,10 @@ p{max-width:58ch}
 .hero .bigstat{margin-top:1.8rem}
 .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:1.6rem;margin-top:2.2rem}
 .hero-actions .cta,.hero-actions .more{margin-top:0}
+
+/* Allo's roundness axis: 0 is sharp, 100 is fully round */
+.hero h1{font-variation-settings:"ROND" var(--rond,100);transition:font-variation-settings .35s ease-out;animation:soften 1.4s cubic-bezier(.3,.7,.2,1) .2s backwards;cursor:default}
+@keyframes soften{from{font-variation-settings:"ROND" 0}}
+.wcard h3,.brands span,.next a{font-variation-settings:"ROND" 50;transition:font-variation-settings .3s ease-out,color .2s}
+.wcard:hover h3,.brands span:hover,.next a:hover{font-variation-settings:"ROND" 100}
+@media (prefers-reduced-motion: reduce){.hero h1{animation:none;transition:none}}

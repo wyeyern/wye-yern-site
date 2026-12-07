@@ -9,6 +9,7 @@ index.html      homepage: intro, moving reel strip, work cards, brand band, cont
 about.html      the full About Me
 work/           one page per project (soft-launch.html, tour-capture.html and so on)
 styles.css      all the styling, shared by every page
+fonts/          Allo by Josh Puckett (free, SIL Open Font License, see fonts/OFL.txt)
 images/         photos used on the site
 vercel.json     Vercel settings (clean URLs, image caching)
 ```
@@ -20,6 +21,7 @@ Open the files in any editor (VS Code is easiest). To preview, double-click `ind
 Handy spots:
 
 - **Colours and fonts**: the `:root` block at the top of `styles.css` (`--accent` is the yellow, `--glow` is the orange glow)
+- **Roundness**: Allo has a roundness setting from 0 (sharp) to 100 (round), set with `font-variation-settings: "ROND" 50`. The name at the top follows the cursor, and work titles and brand names round off on hover
 - **Homepage work cards**: search `class="wcard"` in `index.html`. Each card has one hook line and one number, and links to its project page
 - **Moving reel strip**: search `class="reel"`. Each reel appears twice so the strip loops, so change both copies
 - **Brand band**: search `class="brands"`. Same thing, names appear twice
