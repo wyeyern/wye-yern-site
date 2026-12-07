@@ -8,157 +8,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#0e0d0b;
-  --surface:#171613;
-  --ink:#f4efe4;
-  --muted:#a59f92;
-  --accent:#f2d468;
-  --glow:#f2955a;
-  --line:rgba(244,239,228,.14);
-  --display:"Bricolage Grotesque","Arial Narrow",Impact,sans-serif;
-  --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--bg:#0e0d0b;--surface:#171613;--ink:#f4efe4;--muted:#a59f92;--accent:#f2d468;--line:rgba(244,239,228,.14)}
-}
-:root[data-theme="dark"]{--bg:#0e0d0b;--surface:#171613;--ink:#f4efe4;--muted:#a59f92;--accent:#f2d468;--line:rgba(244,239,228,.14)}
-
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
-.wrap{width:min(1180px,calc(100% - 2.5rem));margin:0 auto}
-h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;line-height:1.02}
-p{max-width:58ch}
-
-/* nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(14,13,11,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:1rem}
-.brand{font-family:var(--display);font-weight:800;font-size:1.2rem}
-.brand span{color:var(--accent)}
-.links{display:flex;gap:1.6rem;font-size:.95rem;font-weight:500}
-.links a{color:var(--muted);transition:color .2s}
-.links a:hover{color:var(--ink)}
-@media (max-width:720px){.links{display:none}}
-
-/* hero */
-.hero{position:relative;padding:4.5rem 0 4rem;overflow:hidden}
-.hero::before{content:"";position:absolute;width:520px;height:520px;left:-180px;bottom:-260px;border-radius:50%;background:radial-gradient(circle,var(--glow) 0%,rgba(242,212,104,.35) 40%,transparent 70%);filter:blur(30px);opacity:.55;pointer-events:none}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
-.name{font-family:var(--display);font-weight:500;font-size:1.15rem;color:var(--accent)}
-.hero h1{font-size:clamp(2.8rem,6.6vw,5.6rem);font-weight:800;margin-top:1rem;max-width:12ch}
-.roles{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem}
-.roles span{border:1px solid var(--line);border-radius:999px;padding:.35rem .85rem;font-size:.88rem;color:var(--ink)}
-.cta{display:inline-flex;align-items:center;gap:.6rem;margin-top:2.2rem;padding:.9rem 1.4rem;border:1.5px solid var(--accent);border-radius:999px;font-weight:600;transition:background .2s,color .2s}
-.cta:hover{background:var(--accent);color:var(--bg)}
-.cta svg{width:18px;height:18px}
-.hero-photo{border-radius:20px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 80px rgba(0,0,0,.5)}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:60% center}
-@media (max-width:860px){
-  .hero{padding-top:2.5rem}
-  .hero .wrap{grid-template-columns:1fr;gap:2.2rem}
-  .hero-photo{max-width:440px}
-}
-
-/* about */
-.about{padding:5rem 0;border-top:1px solid var(--line)}
-.about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:center}
-.about figure{border-radius:20px;overflow:hidden;aspect-ratio:4/5;max-width:420px}
-.about figure img{width:100%;height:100%;object-fit:cover}
-.about h2{font-size:clamp(2.2rem,4.6vw,3.4rem)}
-.about p{color:var(--muted);margin-top:1.1rem;font-size:1.06rem}
-.about p.first{color:var(--ink)}
-.bigstat{margin-top:2rem;display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
-.bigstat b{font-family:var(--display);font-weight:800;font-size:clamp(3rem,6vw,4.4rem);color:var(--accent);line-height:1}
-.bigstat span{color:var(--muted)}
-@media (max-width:860px){.about .wrap{grid-template-columns:1fr;gap:2rem}.about figure{max-width:360px}}
-
-/* chapters */
-.chapter{padding:5.5rem 0;border-top:1px solid var(--line)}
-.chapter .head{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:end}
-.role{font-family:var(--display);font-weight:500;color:var(--accent);font-size:1rem;margin-bottom:.8rem}
-.chapter h2{font-size:clamp(2.3rem,5.4vw,4rem)}
-.sub{font-family:var(--display);font-weight:500;font-size:1.25rem;margin-top:.7rem;color:var(--ink)}
-.chapter .intro{color:var(--muted);font-size:1.06rem}
-.chapter .intro + .intro{margin-top:.9rem}
-@media (max-width:860px){.chapter .head{grid-template-columns:1fr;gap:1.2rem}}
-
-/* stats strip */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:2.5rem}
-.stats div{background:var(--bg);padding:1.3rem 1.4rem}
-.stats b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(2rem,3.6vw,2.7rem);color:var(--accent);line-height:1.05}
-.stats span{display:block;margin-top:.35rem;color:var(--muted);font-size:.92rem;line-height:1.35}
-
-/* feature panel (for work without photos yet) */
-.feature{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2.5rem}
-.panel{position:relative;border-radius:20px;overflow:hidden;background:var(--surface);min-height:340px;padding:2rem;display:flex;flex-direction:column;justify-content:flex-end}
-.panel::before{content:"";position:absolute;width:420px;height:420px;right:-140px;top:-160px;border-radius:50%;background:radial-gradient(circle,var(--glow) 0%,rgba(242,212,104,.4) 38%,transparent 70%);filter:blur(24px);opacity:.75}
-.panel > *{position:relative}
-.panel b{font-family:var(--display);font-weight:800;font-size:clamp(4rem,10vw,7.5rem);line-height:.9;letter-spacing:-.03em}
-.panel span{margin-top:.8rem;color:var(--ink);font-size:1.05rem;max-width:30ch}
-.panel.photo{padding:0}
-.panel.photo::before{display:none}
-.panel.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.panel.photo figcaption{position:absolute;left:1rem;bottom:1rem;background:rgba(14,13,11,.72);backdrop-filter:blur(8px);padding:.4rem .8rem;border-radius:999px;font-size:.85rem}
-.shows{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.5rem}
-.shows span{background:var(--surface);border-radius:999px;padding:.4rem .9rem;font-size:.9rem}
-@media (max-width:860px){.feature{grid-template-columns:1fr}.panel{min-height:260px}}
-
-/* entries */
-.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem;margin-top:2.5rem}
-.entry{display:flex;flex-direction:column}
-.entry .media{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:var(--surface)}
-.entry .media img{width:100%;height:100%;object-fit:cover}
-.entry .media.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.entry .media.text{display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem}
-.entry .media.text::before{content:"";position:absolute;width:300px;height:300px;right:-110px;top:-110px;border-radius:50%;background:radial-gradient(circle,var(--glow) 0%,rgba(242,212,104,.38) 40%,transparent 70%);filter:blur(20px);opacity:.7}
-.entry .media.text b{position:relative;font-family:var(--display);font-weight:800;font-size:clamp(3rem,6vw,4.2rem);line-height:.95}
-.entry .media.text small{position:relative;margin-top:.5rem;font-size:.95rem}
-.entry h3{font-size:1.35rem;margin-top:1rem}
-.entry .meta,.wide-entry .meta{color:var(--accent);font-size:.92rem;margin-top:.3rem;font-weight:500}
-.entry p{color:var(--muted);font-size:.97rem;margin-top:.5rem}
-.vox{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:2.5rem}
-.vox img{border-radius:14px;aspect-ratio:9/16;object-fit:cover;width:100%}
-@media (max-width:720px){.vox{grid-template-columns:repeat(2,1fr)}}
-.wide-entry{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:center;background:var(--surface);border-radius:18px;padding:1.6rem}
-.wide-entry h3{margin-top:0}
-.wide-entry .nums{display:flex;flex-wrap:wrap;gap:1.6rem}
-.wide-entry .nums div b{display:block;font-family:var(--display);font-weight:800;font-size:2rem;color:var(--accent);line-height:1}
-.wide-entry .nums div span{color:var(--muted);font-size:.88rem}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
-.duo img{border-radius:12px;aspect-ratio:1/1;object-fit:cover;width:100%}
-.wide-entry p{color:var(--muted);font-size:.97rem;margin-top:.5rem}
-@media (max-width:720px){.wide-entry{grid-template-columns:1fr}}
-
-/* contact */
-.contact{padding:5rem 0 3rem;border-top:1px solid var(--line)}
-.contact .band{border-radius:22px;overflow:hidden;height:clamp(190px,30vw,400px);margin-bottom:3rem}
-.contact .band img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
-.contact h2{font-size:clamp(2.6rem,7vw,5rem);max-width:14ch}
-.contact p{color:var(--muted);margin-top:1.1rem;font-size:1.06rem}
-.ways{margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:.8rem}
-.ways a{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.2rem;border:1px solid var(--line);border-radius:999px;font-weight:500;transition:border-color .2s,background .2s}
-.ways a:hover{border-color:var(--accent);background:rgba(242,212,104,.08)}
-.ways a.main{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
-.ways svg{width:18px;height:18px}
-.foot{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;color:var(--muted);font-size:.9rem}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top">Wye Yern<span>.</span></a>
+    <a class="brand" href="index.html">Wye Yern<span>.</span></a>
     <div class="links">
-      <a href="#about">About</a>
-      <a href="#soft-launch">Work</a>
-      <a href="#san">SAN</a>
-      <a href="#contact">Contact</a>
+      <a href="about.html">About</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#contact">Contact</a>
     </div>
   </div>
 </nav>
@@ -169,7 +29,7 @@ p{max-width:58ch}
       <div class="name">Wye Yern Ng, Creative</div>
       <h1>Big ideas, then the plan to make them real.</h1>
       <div class="roles"><span>Content Producer</span><span>Videographer</span><span>Content Strategy</span><span>Music &amp; Event Curation</span></div>
-      <a class="cta" href="#soft-launch">See my work
+      <a class="cta" href="#work">See my work
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
       </a>
     </div>
@@ -177,232 +37,105 @@ p{max-width:58ch}
   </div>
 </header>
 
+<section class="reels" aria-label="Recent work">
+  <div class="marquee" style="--dur:70s"><div class="track">
+<a class="reel" href="work/tour-capture.html"><img src="images/joe2.jpg" alt="Joe Lobel behind the decks in Phuket"><div class="brandtag">Joe Lobel</div><div class="metric"><b>400K</b><span>views on the Phuket tour</span></div></a>
+<a class="reel" href="work/sydney-nightlife.html"><img src="images/melissa.jpg" alt="Melissa Grace DJing"><div class="brandtag">Melissa Grace</div><div class="metric"><b>40K+</b><span>views, her top post</span></div></a>
+<a class="reel" href="work/on-camera.html"><img src="images/unsw1.jpg" alt="Society Tryouts episode for UNSW Pulse"><div class="brandtag">UNSW Pulse</div><div class="metric"><b>60.8K</b><span>average views per video</span></div></a>
+<a class="reel" href="work/vox-pops.html"><img src="images/npl4.jpg" alt="Mic'd up session at the National Pickleball League"><div class="brandtag">National Pickleball League</div><div class="metric"><b>6.4K</b><span>average views, 2x usual</span></div></a>
+<a class="reel" href="work/collabs.html"><img src="images/sabai.jpg" alt="Sabai Run Club collab in Bangkok"><div class="brandtag">Sabai Run Club</div><div class="metric"><b>40K</b><span>views</span></div></a>
+<a class="reel" href="work/sydney-nightlife.html"><img src="images/havana2.jpg" alt="Havana Brown performing on stage"><div class="brandtag">Havana Brown</div><div class="metric"><b>265K</b><span>followers</span></div></a>
+<a class="reel" href="work/collabs.html"><img src="images/zone.jpg" alt="ZONEFOUR pop-up recap"><div class="brandtag">ZONEFOUR</div><div class="metric"><b>23.8K</b><span>views</span></div></a>
+<a class="reel" href="work/tour-capture.html"><img src="images/joe1.jpg" alt="Joe Lobel live set from behind the booth"><div class="brandtag">Joe Lobel</div><div class="metric"><b>565K+</b><span>audience</span></div></a>
+<a class="reel" href="work/collabs.html"><img src="images/neewer.jpg" alt="Car vlog for Neewer"><div class="brandtag">Neewer</div><div class="metric"><b>21.4K</b><span>views</span></div></a>
+<a class="reel" href="work/vox-pops.html"><img src="images/npl2.jpg" alt="POV: What is HQP? pickleball clip"><div class="brandtag">NPL</div><div class="metric"><b>6+</b><span>vox pop videos</span></div></a>
+<a class="reel" href="work/on-camera.html"><img src="images/unsw2.jpg" alt="Karaoke Kart episode for UNSW Pulse"><div class="brandtag">UNSW Pulse</div><div class="metric"><b>6+</b><span>videos hosted</span></div></a>
+<a class="reel" href="work/tour-capture.html" aria-hidden="true" tabindex="-1"><img src="images/joe2.jpg" alt=""><div class="brandtag">Joe Lobel</div><div class="metric"><b>400K</b><span>views on the Phuket tour</span></div></a>
+<a class="reel" href="work/sydney-nightlife.html" aria-hidden="true" tabindex="-1"><img src="images/melissa.jpg" alt=""><div class="brandtag">Melissa Grace</div><div class="metric"><b>40K+</b><span>views, her top post</span></div></a>
+<a class="reel" href="work/on-camera.html" aria-hidden="true" tabindex="-1"><img src="images/unsw1.jpg" alt=""><div class="brandtag">UNSW Pulse</div><div class="metric"><b>60.8K</b><span>average views per video</span></div></a>
+<a class="reel" href="work/vox-pops.html" aria-hidden="true" tabindex="-1"><img src="images/npl4.jpg" alt=""><div class="brandtag">National Pickleball League</div><div class="metric"><b>6.4K</b><span>average views, 2x usual</span></div></a>
+<a class="reel" href="work/collabs.html" aria-hidden="true" tabindex="-1"><img src="images/sabai.jpg" alt=""><div class="brandtag">Sabai Run Club</div><div class="metric"><b>40K</b><span>views</span></div></a>
+<a class="reel" href="work/sydney-nightlife.html" aria-hidden="true" tabindex="-1"><img src="images/havana2.jpg" alt=""><div class="brandtag">Havana Brown</div><div class="metric"><b>265K</b><span>followers</span></div></a>
+<a class="reel" href="work/collabs.html" aria-hidden="true" tabindex="-1"><img src="images/zone.jpg" alt=""><div class="brandtag">ZONEFOUR</div><div class="metric"><b>23.8K</b><span>views</span></div></a>
+<a class="reel" href="work/tour-capture.html" aria-hidden="true" tabindex="-1"><img src="images/joe1.jpg" alt=""><div class="brandtag">Joe Lobel</div><div class="metric"><b>565K+</b><span>audience</span></div></a>
+<a class="reel" href="work/collabs.html" aria-hidden="true" tabindex="-1"><img src="images/neewer.jpg" alt=""><div class="brandtag">Neewer</div><div class="metric"><b>21.4K</b><span>views</span></div></a>
+<a class="reel" href="work/vox-pops.html" aria-hidden="true" tabindex="-1"><img src="images/npl2.jpg" alt=""><div class="brandtag">NPL</div><div class="metric"><b>6+</b><span>vox pop videos</span></div></a>
+<a class="reel" href="work/on-camera.html" aria-hidden="true" tabindex="-1"><img src="images/unsw2.jpg" alt=""><div class="brandtag">UNSW Pulse</div><div class="metric"><b>6+</b><span>videos hosted</span></div></a>
+  </div></div>
+</section>
+
 <section class="about" id="about">
   <div class="wrap">
     <figure><img src="images/about.jpg" alt="Wye Yern laughing on a rooftop at golden hour"></figure>
     <div>
       <h2>Hi, I'm Wye Yern.</h2>
       <p class="first">I'm a content producer in Sydney, and I usually start with the big idea. I picture the moment or the feeling first, then work backwards to figure out how we get there.</p>
-      <p>That's how I ended up producing a dating show with 10 cast, 12+ crew and five cameras. It's also how a night I wanted to go to turned into an event for 230+ people.</p>
-      <p>I'm happiest on set and around people. Four years in SEO taught me how content gets found, so I think about who's watching from day one.</p>
       <div class="bigstat"><b>10M+</b><span>views across short and long-form content</span></div>
+      <a class="more" href="about.html">More about me</a>
     </div>
   </div>
 </section>
 
-<section class="chapter" id="soft-launch">
+<section class="work" id="work">
   <div class="wrap">
-    <div class="head">
-      <div>
-        <div class="role">A Subtle Asian Network original</div>
-        <h2>Soft Launch</h2>
-        <div class="sub">Dating house series. Creator and producer.</div>
-      </div>
-      <p class="intro">I wanted to see Asian Australians as the leads of a dating show, so I made one. I cast 10 singles, found the house, brought on a sponsor and ran a crew of 12+ across five cameras over two shoot weekends. It's in post-production now.</p>
-    </div>
-    <div class="stats">
-      <div><b>10</b><span>cast</span></div>
-      <div><b>12+</b><span>crew</span></div>
-      <div><b>5</b><span>cameras</span></div>
-      <div><b>2</b><span>shoot weekends</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="chapter" id="san">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <div class="role">Founder and executive producer, since 2021</div>
-        <h2>Subtle Asian Network</h2>
-      </div>
-      <p class="intro">I started SAN as a podcast about swapping safe jobs for creative ones. Now it's a small network making shows where Asian Australians are the main characters.</p>
-    </div>
-    <div class="feature">
-      <div class="panel"><b>7.5M+</b><span>views across SAN, and 2.8M on our most-watched reel</span></div>
-      <figure class="panel photo"><img src="images/em4.jpg" alt="Queue outside the em4 x SAN underground event"><figcaption>em4 x SAN</figcaption></figure>
-    </div>
-    <div class="shows" aria-label="Shows I've made">
-      <span>Soft Launch</span><span>The Gauntlet</span><span>The Tinder Swiping Show</span><span>8 Girls vs 1 Guy</span><span>Physical 100-style fitness event</span><span>Street dating pilot</span>
-    </div>
-  </div>
-</section>
-
-<section class="chapter" id="music">
-  <div class="wrap">
-    <div class="head">
-      <div>
+    <h2>Work</h2>
+    <p class="lead">Shows, events, tours and brand work. Tap into any of them for the full story.</p>
+    <div class="work-grid">
+      <a class="wcard big" href="work/soft-launch.html">
+        <div class="media glow"><b>10</b><small>singles, 12+ crew, five cameras</small></div>
+        <div class="role">Creator and producer</div>
+        <h3>Soft Launch</h3>
+        <p>I wanted Asian Australians as the leads of a dating show, so I made one.</p>
+      </a>
+      <a class="wcard big" href="work/subtle-asian-network.html">
+        <div class="media glow"><b>7.5M+</b><small>views across SAN</small></div>
+        <div class="role">Founder, since 2021</div>
+        <h3>Subtle Asian Network</h3>
+        <p>It started as a podcast. Now it's a small network of shows.</p>
+      </a>
+      <a class="wcard" href="work/music-and-events.html">
+        <div class="media glow"><b>230+</b><small>guests, up from 120</small></div>
         <div class="role">Music and event curation</div>
-        <h2>The night I wanted to go to</h2>
-      </div>
-      <p class="intro">I wanted a night that brought all my worlds together: friends, music and the people I've met through content. So I built one. I booked the venue and lineup, ran the promo and played the set myself. In a year it grew from 120 guests to 230+.</p>
-    </div>
-    <div class="stats">
-      <div><b>230+</b><span>guests, up from 120</span></div>
-      <div><b>3.7M+</b><span>views from the 2025 set</span></div>
-      <div><b>1M</b><span>on the top reel</span></div>
-      <div><b>27K</b><span>views on the full set (YouTube)</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="chapter" id="tour">
-  <div class="wrap">
-    <div class="head">
-      <div>
+        <h3>The night I wanted to go to</h3>
+        <p>So I built it, and it doubled in a year.</p>
+      </a>
+      <a class="wcard" href="work/tour-capture.html">
+        <div class="media"><img src="images/joe2.jpg" alt="Joe Lobel behind the decks in Phuket"><span class="pill">Nearly 400K views</span></div>
         <div class="role">International tour capture</div>
-        <h2>On the road with touring DJs</h2>
-      </div>
-      <p class="intro">I go on the road with artists and film the trip: the sets, the crowd and everything in between. Then I cut it into reels and vlogs for their audience.</p>
-    </div>
-    <div class="entries">
-      <article class="entry">
-        <div class="media pair"><img src="images/joe2.jpg" alt="Joe Lobel behind the decks in Phuket"><img src="images/joe1.jpg" alt="Joe Lobel's live set from behind the booth"></div>
-        <h3>Joe Lobel (UK)</h3>
-        <div class="meta">Phuket, Thailand · 565K+ audience</div>
-        <p>Nearly 400K views across live set clips, behind the scenes and a long-form vlog.</p>
-      </article>
-      <article class="entry">
-        <div class="media text"><b>81K+</b><small>views across two reels</small></div>
-        <h3>JXL</h3>
-        <div class="meta">Shanghai, China · 99.5K followers</div>
-        <p>Filmed on his Asia tour.</p>
-      </article>
-      <article class="entry">
-        <div class="media text"><b>256K</b><small>followers</small></div>
-        <h3>Tea Rave (Hovy Lee)</h3>
-        <div class="meta">China</div>
-        <p>Event content, out soon.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="chapter" id="local">
-  <div class="wrap">
-    <div class="head">
-      <div>
+        <h3>On the road with touring DJs</h3>
+        <p>Phuket with Joe Lobel, then JXL and Tea Rave in China.</p>
+      </a>
+      <a class="wcard" href="work/sydney-nightlife.html">
+        <div class="media"><img src="images/melissa.jpg" alt="Melissa Grace DJing with her arms up"><span class="pill">40K+ views</span></div>
         <div class="role">Local event coverage</div>
-        <h2>Sydney nightlife and underground culture</h2>
-      </div>
-    </div>
-    <div class="entries">
-      <article class="entry">
-        <div class="media"><img src="images/melissa.jpg" alt="Melissa Grace DJing with her arms up"></div>
-        <h3>Melissa Grace</h3>
-        <div class="meta">40K+ views</div>
-        <p>Her most-viewed post by a long way.</p>
-      </article>
-      <article class="entry">
-        <div class="media"><img src="images/havana2.jpg" alt="Havana Brown singing on stage"></div>
-        <h3>Havana Brown</h3>
-        <div class="meta">265K followers</div>
-        <p>On-stage performance capture.</p>
-      </article>
-      <article class="entry">
-        <div class="media"><img src="images/em4.jpg" alt="Crowd lined up outside em4 x SAN" style="object-position:30% center"></div>
-        <h3>em4 x SAN</h3>
-        <div class="meta">20K audience</div>
-        <p>Underground event recap.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="chapter" id="live">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <div class="role">On camera and live</div>
-        <h2>Hosting, from TikTok Lives to campus video</h2>
-      </div>
-    </div>
-    <div class="entries">
-      <article class="wide-entry">
-        <div>
-          <h3>RedRate · TikTok Live</h3>
-          <div class="meta">Warringah Mall, Aug 2026</div>
-          <p>I hosted and produced live events from RedRate's shopping centre branches, with "Cash Storm" mystery giveaways and pinned prompts telling viewers to drop by the branch. Up from 2,167 views at Bondi Junction in Dec 2025.</p>
-        </div>
-        <div class="nums">
-          <div><b>27.2K</b><span>views</span></div>
-          <div><b>1,300</b><span>peak live viewers</span></div>
-          <div><b>449</b><span>in the chat</span></div>
-          <div><b>Top 1%</b><span>of TikTok Lives</span></div>
-        </div>
-      </article>
-      <article class="wide-entry">
-        <div>
-          <h3>UNSW Pulse</h3>
-          <div class="meta">60.8K average views per video</div>
-          <p>Hosted and helped plan 6+ videos for international students, from society tryouts to Karaoke Kart.</p>
-        </div>
-        <div class="duo"><img src="images/unsw1.jpg" alt="Wye Yern juggling at UNSW society tryouts"><img src="images/unsw2.jpg" alt="Wye Yern singing in the Karaoke Kart episode"></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="chapter" id="vox">
-  <div class="wrap">
-    <div class="head">
-      <div>
+        <h3>Sydney nightlife</h3>
+        <p>Club nights and underground events, shot from the front row.</p>
+      </a>
+      <a class="wcard" href="work/on-camera.html">
+        <div class="media"><img src="images/unsw2.jpg" alt="Wye Yern laughing in the Karaoke Kart episode"><span class="pill">Top 1% of TikTok Lives</span></div>
+        <div class="role">Hosting</div>
+        <h3>On camera and live</h3>
+        <p>RedRate's TikTok Lives and UNSW's campus series.</p>
+      </a>
+      <a class="wcard" href="work/vox-pops.html">
+        <div class="media"><img src="images/npl4.jpg" alt="Mic'd up session at the National Pickleball League"><span class="pill">2x usual reach</span></div>
         <div class="role">Event vox pops</div>
-        <h2>Getting people talking on camera</h2>
-      </div>
-      <p class="intro"><strong style="color:var(--ink)">National Pickleball League.</strong> I produced and edited vox pops and mic'd-up player content. 6+ videos averaged 6.4K views each, against the channel's usual of around 3.2K at the time.</p>
-    </div>
-    <div class="vox">
-      <img src="images/npl1.jpg" alt="Player on court at a Luzz Pickleball event">
-      <img src="images/npl2.jpg" alt="POV: What is HQP? pickleball clip">
-      <img src="images/npl3.jpg" alt="Ground Up Physiotherapy vox pop">
-      <img src="images/npl4.jpg" alt="Mic'd up session, the Dillbreaker">
-    </div>
-    <div class="entries">
-      <article class="wide-entry">
-        <div>
-          <h3>Madame Mai · Bankstown Bites</h3>
-          <p>A run of short videos for the Bankstown Bites food event.</p>
-        </div>
-        <div class="nums">
-          <div><b>5,232</b><span>this-or-that (Vietnamese food edition)</span></div>
-          <div><b>3,000</b><span>event recap</span></div>
-          <div><b>2,215</b><span>taste-test</span></div>
-        </div>
-      </article>
+        <h3>Getting people talking</h3>
+        <p>Vox pops for the National Pickleball League and Madame Mai.</p>
+      </a>
+      <a class="wcard" href="work/collabs.html">
+        <div class="media"><img src="images/sabai.jpg" alt="Sabai Run Club collab in Bangkok"><span class="pill">40K views</span></div>
+        <div class="role">Organic collaborations</div>
+        <h3>Brands I've made things with</h3>
+        <p>Sabai Run Club, ZONEFOUR and Neewer.</p>
+      </a>
     </div>
   </div>
 </section>
 
-<section class="chapter" id="collabs">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <div class="role">Organic collaborations</div>
-        <h2>Brands I've made things with</h2>
-      </div>
-    </div>
-    <div class="entries">
-      <article class="entry">
-        <div class="media"><img src="images/sabai.jpg" alt="Sabai Run Club collab in Bangkok"></div>
-        <h3>Sabai Run Club</h3>
-        <div class="meta">40K views · 50K audience</div>
-      </article>
-      <article class="entry">
-        <div class="media"><img src="images/zone.jpg" alt="ZONEFOUR clothing pop-up recap"></div>
-        <h3>ZONEFOUR Clothing</h3>
-        <div class="meta">23.8K views</div>
-        <p>Pop-up recap.</p>
-      </article>
-      <article class="entry">
-        <div class="media"><img src="images/neewer.jpg" alt="Car vlog made as tech and product UGC for Neewer"></div>
-        <h3>Neewer</h3>
-        <div class="meta">21.4K views</div>
-        <p>Tech and product UGC.</p>
-      </article>
-    </div>
-  </div>
-</section>
+<div class="brands" aria-label="Brands and artists I have worked with">
+  <div class="marquee rev" style="--dur:45s"><div class="track"><span>Subtle Asian Network</span><i></i><span>RedRate</span><i></i><span>UNSW</span><i></i><span>National Pickleball League</span><i></i><span>Joe Lobel</span><i></i><span>JXL</span><i></i><span>Tea Rave</span><i></i><span>Madame Mai</span><i></i><span>Havana Brown</span><i></i><span>Melissa Grace</span><i></i><span>em4</span><i></i><span>Sabai Run Club</span><i></i><span>ZONEFOUR</span><i></i><span>Neewer</span><i></i><span aria-hidden="true">Subtle Asian Network</span><i></i><span aria-hidden="true">RedRate</span><i></i><span aria-hidden="true">UNSW</span><i></i><span aria-hidden="true">National Pickleball League</span><i></i><span aria-hidden="true">Joe Lobel</span><i></i><span aria-hidden="true">JXL</span><i></i><span aria-hidden="true">Tea Rave</span><i></i><span aria-hidden="true">Madame Mai</span><i></i><span aria-hidden="true">Havana Brown</span><i></i><span aria-hidden="true">Melissa Grace</span><i></i><span aria-hidden="true">em4</span><i></i><span aria-hidden="true">Sabai Run Club</span><i></i><span aria-hidden="true">ZONEFOUR</span><i></i><span aria-hidden="true">Neewer</span><i></i></div></div>
+</div>
 
 <section class="contact" id="contact">
   <div class="wrap">

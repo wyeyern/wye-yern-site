@@ -5,22 +5,27 @@ Personal site for Wye Yern (@wyeyern). Plain HTML and CSS, no build step, hosted
 ## What's in here
 
 ```
-index.html      the whole site (styles are in the <style> block at the top)
-images/         photos used on the page
+index.html      homepage: intro, moving reel strip, work cards, brand band, contact
+about.html      the full About Me
+work/           one page per project (soft-launch.html, tour-capture.html and so on)
+styles.css      all the styling, shared by every page
+images/         photos used on the site
 vercel.json     Vercel settings (clean URLs, image caching)
 ```
 
 ## Editing
 
-Open `index.html` in any editor (VS Code is easiest). To preview, double-click the file to open it in your browser, then refresh after each change.
+Open the files in any editor (VS Code is easiest). To preview, double-click `index.html` to open it in your browser, then refresh after each change.
 
-Handy spots in the file:
+Handy spots:
 
-- **Colours and fonts**: the `:root` block near the top (`--accent` is the yellow, `--glow` is the orange glow)
-- **Each section** has an id you can search for: `about`, `soft-launch`, `san`, `music`, `tour`, `local`, `live`, `vox`, `collabs`, `contact`
-- **Big-number panels** (`class="panel"` and `class="media text"`) are stand-ins where photos are still to come. Swap them for an `<img>` when you have one
+- **Colours and fonts**: the `:root` block at the top of `styles.css` (`--accent` is the yellow, `--glow` is the orange glow)
+- **Homepage work cards**: search `class="wcard"` in `index.html`. Each card has one hook line and one number, and links to its project page
+- **Moving reel strip**: search `class="reel"`. Each reel appears twice so the strip loops, so change both copies
+- **Brand band**: search `class="brands"`. Same thing, names appear twice
+- **Project details** live in `work/`. Big-number panels (`class="panel"` and `class="media text"`) are stand-ins where photos are still to come
 
-To swap a photo, drop the new file into `images/` and update the `src="images/..."` path. Keep images under about 300 KB so the page stays fast.
+To swap a photo, drop the new file into `images/` and update the `src` path. Keep images under about 300 KB so the site stays fast.
 
 ## Deploying
 
