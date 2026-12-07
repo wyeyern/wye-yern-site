@@ -20,7 +20,7 @@ document.addEventListener("keydown", function (e) {
   }
 });
 
-// Scroll focus: in a [data-focus] block, one paragraph at a time gets .is-focus as you scroll.
+// Scroll focus: in a [data-focus] block, one paragraph (or sentence span) at a time gets .is-focus as you scroll.
 (function () {
   var paras = [];
   var ticking = false;
@@ -51,14 +51,23 @@ document.addEventListener("keydown", function (e) {
   function queue() {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
   }
-  document.addEventListener("DOMContentLoaded", function () {
+  // data-focus="mobile" switches the effect on for phone widths only.
+  var phone = window.matchMedia("(max-width: 720px)");
+  function setup() {
+    paras.forEach(function (p) { p.classList.remove("is-focus"); });
+    paras = [];
     document.querySelectorAll("[data-focus]").forEach(function (group) {
-      group.classList.add("focus-on");
-      paras = paras.concat(Array.prototype.slice.call(group.querySelectorAll(":scope > p")));
+      var on = group.dataset.focus !== "mobile" || phone.matches;
+      group.classList.toggle("focus-on", on);
+      if (on) paras = paras.concat(Array.prototype.slice.call(group.querySelectorAll(":scope > p, :scope > span")));
     });
-    if (!paras.length) return;
-    update();
-    window.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", queue);
+    if (paras.length) update();
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!document.querySelector("[data-focus]")) return;
+    setup();
+    phone.addEventListener("change", setup);
+    window.addEventListener("scroll", function () { if (paras.length) queue(); }, { passive: true });
+    window.addEventListener("resize", function () { if (paras.length) queue(); });
   });
 })();
