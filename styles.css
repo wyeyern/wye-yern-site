@@ -216,3 +216,21 @@ p{max-width:58ch}
 .wcard h3,.brands span,.next a{font-variation-settings:"ROND" 50;transition:font-variation-settings .3s ease-out,color .2s}
 .wcard:hover h3,.brands span:hover,.next a:hover{font-variation-settings:"ROND" 100}
 @media (prefers-reduced-motion: reduce){.hero h1{animation:none;transition:none}}
+
+/* role clarity and "more work" list */
+.myrole{margin-top:1rem;font-size:.98rem;color:var(--ink)}
+.more-head{font-size:1.4rem;margin:4rem 0 .4rem}
+.more-list{border-top:1px solid var(--line)}
+.mrow{display:grid;grid-template-columns:64px 1fr auto;gap:1.2rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line)}
+.mrow img{width:64px;height:64px;border-radius:10px;object-fit:cover}
+.mrow h3{font-size:1.25rem;font-variation-settings:"ROND" 50;transition:font-variation-settings .3s ease-out,color .2s}
+.mrow:hover h3{font-variation-settings:"ROND" 100;color:var(--accent)}
+.mrow p{color:var(--muted);font-size:.95rem;margin-top:.15rem}
+.mrow .mrole{display:block;color:var(--accent);font-size:.85rem;margin-top:.2rem}
+.mrow b{font-family:var(--display);font-weight:800;font-size:1.4rem;color:var(--accent);white-space:nowrap}
+@media (max-width:560px){.mrow{grid-template-columns:56px 1fr}.mrow img{width:56px;height:56px}.mrow b{grid-column:2;font-size:1.1rem}}
+
+/* tighter top so the reels show on a laptop screen */
+.hero{padding:3rem 0 2.5rem}
+.hero h1{font-size:clamp(2.8rem,6vw,5rem)}
+.hero-photo{aspect-ratio:1/1;max-height:520px}
