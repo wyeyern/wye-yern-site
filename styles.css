@@ -262,3 +262,4 @@ p{max-width:58ch}
 .wide-entry .thumb{width:120px;aspect-ratio:9/14;object-fit:cover;border-radius:12px;margin-bottom:1rem}
 .entry .links,.wide-entry .links{flex-wrap:wrap}
 .wide-entry .video + div p{color:var(--muted);font-size:.97rem;margin-bottom:1.2rem}
+.panel.photo figcaption.stat{background:var(--accent);color:var(--bg);font-family:var(--display);font-weight:800;font-size:1.25rem;padding:.45rem .85rem;border-radius:10px;backdrop-filter:none}
