@@ -16,10 +16,9 @@ Open `index.html` in any editor (VS Code is easiest). To preview, double-click t
 
 Handy spots in the file:
 
-- **Colours and fonts**: the `:root` block near the top (`--accent` is the yellow)
-- **Hero headline and intro**: search for `<section class="hero"`
-- **Reel cards**: search for `class="card"`. Each card appears twice because the scrolling strip loops, so change both copies
-- **Contact details**: search for `id="contact"`
+- **Colours and fonts**: the `:root` block near the top (`--accent` is the yellow, `--glow` is the orange glow)
+- **Each section** has an id you can search for: `about`, `soft-launch`, `san`, `music`, `tour`, `local`, `live`, `vox`, `collabs`, `contact`
+- **Big-number panels** (`class="panel"` and `class="media text"`) are stand-ins where photos are still to come. Swap them for an `<img>` when you have one
 
 To swap a photo, drop the new file into `images/` and update the `src="images/..."` path. Keep images under about 300 KB so the page stays fast.
 
