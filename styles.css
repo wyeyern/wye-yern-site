@@ -269,3 +269,11 @@ p{max-width:58ch}
 .highlights b{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--accent)}
 .highlights span{color:var(--muted);font-size:.97rem}
 .about .highlights + .more{margin-top:1.6rem}
+
+/* six-photo grid on project pages */
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.2rem}
+.grid6 img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;display:block}
+.grid6 figure{position:relative}
+.grid6 figcaption{position:absolute;left:.6rem;bottom:.6rem;right:.6rem;background:rgba(14,13,11,.72);backdrop-filter:blur(8px);padding:.3rem .6rem;border-radius:8px;font-size:.8rem}
+@media (max-width:720px){.grid6{grid-template-columns:1fr 1fr}}
+.entries > .trio{grid-column:1/-1;margin-top:0}
