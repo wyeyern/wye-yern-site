@@ -298,3 +298,5 @@ p{max-width:58ch}
 .cta-book:hover{background:#f7de86}
 @media (max-width:720px){.booking{grid-template-columns:1fr;padding:1.5rem}.cta-book{white-space:normal;text-align:center}}
 .mini-contact .ask{color:var(--muted);margin-top:.8rem;font-size:1.04rem}
+.wide-entry .proof{display:block;width:100%;max-width:340px;border-radius:10px;margin-top:1rem;border:1px solid var(--line)}
+.wide-entry .meta + p{margin-top:.6rem}
