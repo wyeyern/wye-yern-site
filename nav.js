@@ -20,7 +20,8 @@ document.addEventListener("keydown", function (e) {
   }
 });
 
-// Scroll focus: in a [data-focus] block, one paragraph (or sentence span) at a time gets .is-focus as you scroll.
+// Scroll focus: in a [data-focus] block, one paragraph at a time gets .is-focus as you scroll.
+// A paragraph marked data-sentences is split instead: each of its <span> sentences takes a turn.
 (function () {
   var paras = [];
   var ticking = false;
@@ -59,7 +60,7 @@ document.addEventListener("keydown", function (e) {
     document.querySelectorAll("[data-focus]").forEach(function (group) {
       var on = group.dataset.focus !== "mobile" || phone.matches;
       group.classList.toggle("focus-on", on);
-      if (on) paras = paras.concat(Array.prototype.slice.call(group.querySelectorAll(":scope > p, :scope > span")));
+      if (on) paras = paras.concat(Array.prototype.slice.call(group.querySelectorAll("p:not([data-sentences]), [data-sentences] > span")));
     });
     if (paras.length) update();
   }
