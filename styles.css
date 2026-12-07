@@ -260,3 +260,4 @@ p{max-width:58ch}
 .sub-head + .entries{margin-top:1.2rem}
 .entries + .shows{margin-top:2.5rem}
 .wide-entry .thumb{width:120px;aspect-ratio:9/14;object-fit:cover;border-radius:12px;margin-bottom:1rem}
+.entry .links,.wide-entry .links{flex-wrap:wrap}
