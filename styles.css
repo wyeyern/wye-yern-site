@@ -264,3 +264,8 @@ p{max-width:58ch}
 .wide-entry .video + div p{color:var(--muted);font-size:.97rem;margin-bottom:1.2rem}
 .panel.photo figcaption.stat{background:var(--accent);color:var(--bg);font-family:var(--display);font-weight:800;font-size:1.25rem;padding:.45rem .85rem;border-radius:10px;backdrop-filter:none}
 .brands img{flex:0 0 auto;width:auto;opacity:.72;display:block}
+.highlights{list-style:none;margin-top:1.6rem;border-top:1px solid var(--line)}
+.highlights li{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;align-items:baseline;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.highlights b{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--accent)}
+.highlights span{color:var(--muted);font-size:.97rem}
+.about .highlights + .more{margin-top:1.6rem}
