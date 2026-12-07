@@ -5,8 +5,33 @@
     {
       "source": "/images/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/dj",
+      "destination": "/work/music-and-events",
+      "permanent": false
+    },
+    {
+      "source": "/events",
+      "destination": "/work/music-and-events",
+      "permanent": false
+    },
+    {
+      "source": "/san",
+      "destination": "/work/subtle-asian-network",
+      "permanent": false
+    },
+    {
+      "source": "/soft-launch",
+      "destination": "/work/soft-launch",
+      "permanent": false
     }
   ]
 }
