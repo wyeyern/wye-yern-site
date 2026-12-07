@@ -263,3 +263,4 @@ p{max-width:58ch}
 .entry .links,.wide-entry .links{flex-wrap:wrap}
 .wide-entry .video + div p{color:var(--muted);font-size:.97rem;margin-bottom:1.2rem}
 .panel.photo figcaption.stat{background:var(--accent);color:var(--bg);font-family:var(--display);font-weight:800;font-size:1.25rem;padding:.45rem .85rem;border-radius:10px;backdrop-filter:none}
+.brands img{flex:0 0 auto;width:auto;opacity:.72;display:block}
