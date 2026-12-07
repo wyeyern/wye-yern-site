@@ -234,3 +234,10 @@ p{max-width:58ch}
 .hero{padding:3rem 0 2.5rem}
 .hero h1{font-size:clamp(2.8rem,6vw,5rem)}
 .hero-photo{aspect-ratio:1/1;max-height:520px}
+
+/* photo grids on project pages */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:2.5rem}
+.trio img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+@media (max-width:720px){.trio{grid-template-columns:1fr 1fr}.trio img:first-child{grid-column:1/-1;aspect-ratio:4/3}}
+.note{color:var(--muted);font-size:.9rem;margin-top:.8rem}
+.project .feature .panel.photo{aspect-ratio:4/3;min-height:0}
