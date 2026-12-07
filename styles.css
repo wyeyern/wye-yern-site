@@ -256,3 +256,6 @@ p{max-width:58ch}
 .entry .links,.wide-entry .links{display:flex;gap:1.2rem;margin-top:.6rem}
 .entry .links a,.wide-entry .links a{font-weight:600;border-bottom:1.5px solid var(--accent);padding-bottom:1px}
 .entry .links a:hover,.wide-entry .links a:hover{color:var(--accent)}
+.sub-head{font-size:1.5rem;margin-top:3.5rem}
+.sub-head + .entries{margin-top:1.2rem}
+.entries + .shows{margin-top:2.5rem}
