@@ -19,3 +19,46 @@ document.addEventListener("keydown", function (e) {
     menu.querySelector(".menu-btn").focus();
   }
 });
+
+// Scroll focus: in a [data-focus] block, one paragraph at a time gets .is-focus as you scroll.
+(function () {
+  var paras = [];
+  var ticking = false;
+  // The focus sweeps from the first paragraph to the last between two scroll points:
+  // when the first sits 60% down the screen and when the last sits 20% down.
+  // Both are capped to the page's scroll room, so on a short page where every paragraph
+  // fits on screen at once, each one still lights in turn.
+  function centre(p) {
+    var r = p.getBoundingClientRect();
+    return r.top + window.scrollY + r.height / 2;
+  }
+  function update() {
+    ticking = false;
+    var y = window.scrollY;
+    var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    var first = centre(paras[0]);
+    var last = centre(paras[paras.length - 1]);
+    var start = Math.min(Math.max(first - window.innerHeight * 0.6, 0), maxScroll);
+    var end = Math.min(Math.max(last - window.innerHeight * 0.2, 0), maxScroll);
+    var t = end > start ? Math.min(Math.max((y - start) / (end - start), 0), 1) : 0;
+    var line = first + (last - first) * t;
+    var best = paras[0];
+    paras.forEach(function (p) {
+      if (Math.abs(centre(p) - line) < Math.abs(centre(best) - line)) best = p;
+    });
+    paras.forEach(function (p) { p.classList.toggle("is-focus", p === best); });
+  }
+  function queue() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("[data-focus]").forEach(function (group) {
+      group.classList.add("focus-on");
+      paras = paras.concat(Array.prototype.slice.call(group.querySelectorAll(":scope > p")));
+    });
+    if (!paras.length) return;
+    update();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+  });
+})();

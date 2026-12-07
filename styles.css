@@ -65,7 +65,11 @@ p{max-width:58ch}
 .about figure img{width:100%;height:100%;object-fit:cover}
 .about h2{font-size:clamp(2.2rem,4.6vw,3.4rem)}
 .about p{color:var(--muted);margin-top:1.1rem;font-size:1.06rem}
-.about p.first{color:var(--ink)}
+.about p:first-of-type{color:var(--ink)}
+/* Scroll focus: the paragraph nearest the middle of the screen turns white */
+[data-focus].focus-on p{color:var(--muted);transition:color .4s ease}
+[data-focus].focus-on p.is-focus{color:var(--ink)}
+@media (prefers-reduced-motion: reduce){[data-focus].focus-on p{transition:none}}
 .bigstat{margin-top:2rem;display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
 .bigstat b{font-family:var(--display);font-weight:800;font-size:clamp(3rem,6vw,4.4rem);color:var(--accent);line-height:1}
 .bigstat span{color:var(--muted)}
