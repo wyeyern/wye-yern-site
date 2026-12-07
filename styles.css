@@ -241,3 +241,10 @@ p{max-width:58ch}
 @media (max-width:720px){.trio{grid-template-columns:1fr 1fr}.trio img:first-child{grid-column:1/-1;aspect-ratio:4/3}}
 .note{color:var(--muted);font-size:.9rem;margin-top:.8rem}
 .project .feature .panel.photo{aspect-ratio:4/3;min-height:0}
+
+/* embedded videos */
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2.5rem}
+.video{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--surface)}
+.video iframe{width:100%;height:100%;border:0;display:block}
+.videos figcaption{color:var(--muted);font-size:.92rem;margin-top:.6rem}
+@media (max-width:720px){.videos{grid-template-columns:1fr}}
