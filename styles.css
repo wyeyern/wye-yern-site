@@ -36,9 +36,7 @@ p{max-width:58ch}
 .nav .links a:hover,.menu-btn:hover{color:var(--ink)}
 .nav .links a[aria-current="page"]{color:var(--ink)}
 @media (max-width:720px){
-  .nav .wrap{flex-wrap:wrap;height:auto;padding:.7rem 0 .55rem;row-gap:.45rem}
-  .nav .links{width:100%;gap:.75rem;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-size:.85rem;padding-bottom:.15rem}
-  .nav .links::-webkit-scrollbar{display:none}
+  .nav .links{gap:1.1rem;font-size:.9rem}
 }
 
 /* hero */
