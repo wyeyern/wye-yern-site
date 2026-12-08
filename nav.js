@@ -85,13 +85,13 @@ document.addEventListener("keydown", function (e) {
   function embedFor(url) {
     var m;
     if ((m = url.match(/instagram\.com\/(?:reel|p)\/([\w-]+)/)))
-      return { src: "https://www.instagram.com/reel/" + m[1] + "/embed/", shape: "ig", site: "Instagram" };
+      return { src: "https://www.instagram.com/reel/" + m[1] + "/embed/", shape: "card", site: "Instagram" };
     if ((m = url.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([\w-]{11})/)))
       return { src: "https://www.youtube-nocookie.com/embed/" + m[1] + "?autoplay=1&rel=0", shape: "wide", site: "YouTube" };
     if ((m = url.match(/tiktok\.com\/@[\w.]+\/video\/(\d+)/)))
-      return { src: "https://www.tiktok.com/player/v1/" + m[1] + "?autoplay=1", shape: "tall", site: "TikTok" };
+      return { src: "https://www.tiktok.com/embed/v2/" + m[1], shape: "card", site: "TikTok" };
     if (/facebook\.com\/[\w.]+\/videos\/\d+/.test(url))
-      return { src: "https://www.facebook.com/plugins/video.php?show_text=false&autoplay=1&href=" + encodeURIComponent(url), shape: "tall", site: "Facebook" };
+      return { src: "https://www.facebook.com/plugins/video.php?show_text=false&autoplay=1&href=" + encodeURIComponent(url), shape: "square", site: "Facebook" };
     return null;
   }
 
