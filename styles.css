@@ -1,5 +1,5 @@
 /* Allo by Josh Puckett, SIL Open Font License 1.1 (fonts/OFL.txt) */
-@font-face{font-family:"Allo";src:url("fonts/AlloVariable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Allo";src:url("fonts/Allo-site.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
 :root{
   --bg:#0e0d0b;
   --surface:#171613;
@@ -37,6 +37,7 @@ p{max-width:58ch}
 .nav .links a[aria-current="page"]{color:var(--ink)}
 @media (max-width:720px){
   .nav .links{gap:1.1rem;font-size:.9rem}
+  .nav .links > a,.nav .menu-btn{padding:.6rem 0}
 }
 
 /* hero */
@@ -63,7 +64,7 @@ p{max-width:58ch}
 .about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:center}
 .about figure{border-radius:20px;overflow:hidden;aspect-ratio:4/5;max-width:420px}
 .about figure img{width:100%;height:100%;object-fit:cover}
-.about h2{font-size:clamp(2.2rem,4.6vw,3.4rem)}
+.about h1{font-size:clamp(2.2rem,4.6vw,3.4rem)}
 .about p{color:var(--muted);margin-top:1.1rem;font-size:1.06rem}
 .about p:first-of-type{color:var(--ink)}
 /* Scroll focus: one paragraph (or one sentence of a [data-sentences] paragraph) at a time turns white */
@@ -79,7 +80,7 @@ p{max-width:58ch}
 .chapter{padding:5.5rem 0;border-top:1px solid var(--line)}
 .chapter .head{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:end}
 .role{font-family:var(--display);font-weight:500;color:var(--accent);font-size:1rem;margin-bottom:.8rem}
-.chapter h2{font-size:clamp(2.3rem,5.4vw,4rem)}
+.chapter h1{font-size:clamp(2.3rem,5.4vw,4rem)}
 .sub{font-family:var(--display);font-weight:500;font-size:1.25rem;margin-top:.7rem;color:var(--ink)}
 .chapter .intro{color:var(--muted);font-size:1.06rem}
 .chapter .intro + .intro{margin-top:.9rem}
@@ -326,3 +327,16 @@ p{max-width:58ch}
 @media (max-width:720px){
   .menu-panel{position:fixed;left:0;right:0;top:100%;width:auto;border-radius:0 0 16px 16px;border-left:0;border-right:0;grid-template-columns:1fr 1fr;padding:1.1rem 20px}
 }
+
+/* 404 page */
+.lost{padding:clamp(3rem,9vw,7rem) 0 4rem}
+.lost .code{font-family:var(--display);font-weight:800;font-size:clamp(6rem,22vw,15rem);line-height:.85;color:var(--accent);letter-spacing:-.04em;font-variation-settings:"ROND" 100;animation:soften 1.4s cubic-bezier(.3,.7,.2,1) .2s backwards}
+.lost h1{font-size:clamp(2.2rem,5.4vw,4rem);margin-top:1.4rem;max-width:16ch}
+.lost .intro{color:var(--muted);font-size:1.1rem;margin-top:1rem;max-width:44ch}
+.lost .hero-actions{margin-bottom:3.5rem}
+.lost-foot{padding-bottom:2.5rem}
+@media (prefers-reduced-motion: reduce){.lost .code{animation:none}}
+.story{max-width:64ch}
+.story p{color:var(--muted);font-size:1.06rem;margin-top:1rem}
+.story .sub-head + p{margin-top:1.2rem}
+.metric b em{display:block;font-style:normal;font-size:.5em;margin-bottom:.15rem}
