@@ -76,3 +76,58 @@ document.addEventListener("keydown", function (e) {
     window.addEventListener("resize", function () { if (paras.length) queue(); });
   });
 })();
+
+// Video links play in a pop-up player on the page, so people stay on the site.
+// Cmd/Ctrl-click still opens the original in a new tab, and links we can't embed behave as normal.
+(function () {
+  var dialog, frame, out;
+
+  function embedFor(url) {
+    var m;
+    if ((m = url.match(/instagram\.com\/(?:reel|p)\/([\w-]+)/)))
+      return { src: "https://www.instagram.com/reel/" + m[1] + "/embed/", shape: "ig", site: "Instagram" };
+    if ((m = url.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([\w-]{11})/)))
+      return { src: "https://www.youtube-nocookie.com/embed/" + m[1] + "?autoplay=1&rel=0", shape: "wide", site: "YouTube" };
+    if ((m = url.match(/tiktok\.com\/@[\w.]+\/video\/(\d+)/)))
+      return { src: "https://www.tiktok.com/player/v1/" + m[1] + "?autoplay=1", shape: "tall", site: "TikTok" };
+    if (/facebook\.com\/[\w.]+\/videos\/\d+/.test(url))
+      return { src: "https://www.facebook.com/plugins/video.php?show_text=false&autoplay=1&href=" + encodeURIComponent(url), shape: "tall", site: "Facebook" };
+    return null;
+  }
+
+  function build() {
+    dialog = document.createElement("dialog");
+    dialog.className = "player";
+    dialog.setAttribute("aria-label", "Video");
+    dialog.innerHTML =
+      '<div class="player-box"><iframe title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' +
+      '<div class="player-bar"><a class="player-out" target="_blank" rel="noopener"></a>' +
+      '<button type="button" class="player-close" autofocus>Close</button></div>';
+    document.body.appendChild(dialog);
+    frame = dialog.querySelector("iframe");
+    out = dialog.querySelector(".player-out");
+    dialog.querySelector(".player-close").addEventListener("click", function () { dialog.close(); });
+    // A click outside the video lands on the dialog itself (its backdrop).
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener("close", function () {
+      frame.src = "about:blank";
+      document.documentElement.classList.remove("player-open");
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var link = e.target.closest("a[href]");
+    if (!link) return;
+    var video = embedFor(link.href);
+    if (!video) return;
+    e.preventDefault();
+    if (!dialog) build();
+    dialog.className = "player " + video.shape;
+    frame.src = video.src;
+    out.href = link.href;
+    out.textContent = "Open on " + video.site + " ↗";
+    document.documentElement.classList.add("player-open");
+    dialog.showModal();
+  });
+})();

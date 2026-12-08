@@ -180,9 +180,6 @@ p{max-width:58ch}
 .back:hover{color:var(--ink)}
 .project .chapter{border-top:0;padding-top:2rem}
 .next{border-top:1px solid var(--line);padding:3.5rem 0}
-.next small{display:block;color:var(--muted);font-size:.95rem;margin-bottom:.4rem}
-.next a{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.02em;line-height:1.05;transition:color .2s}
-.next a:hover{color:var(--accent)}
 .mini-contact{border-top:1px solid var(--line);padding:3.5rem 0 3rem}
 .mini-contact h2{font-size:clamp(1.8rem,4vw,2.6rem)}
 
@@ -221,9 +218,7 @@ p{max-width:58ch}
 /* Allo's roundness axis: 0 is sharp, 100 is fully round */
 .hero h1{font-variation-settings:"ROND" var(--rond,100);transition:font-variation-settings .35s ease-out;animation:soften 1.4s cubic-bezier(.3,.7,.2,1) .2s backwards;cursor:default}
 @keyframes soften{from{font-variation-settings:"ROND" 0}}
-.wcard h3,.brands span,.next a{font-variation-settings:"ROND" 50;transition:font-variation-settings .3s ease-out,color .2s}
-.wcard:hover h3,.brands span:hover,.next a:hover{font-variation-settings:"ROND" 100}
-@media (prefers-reduced-motion: reduce){.hero h1{animation:none;transition:none}}
+.wcard h3,.brands span,.wcard:hover h3,.brands span:hover,@media (prefers-reduced-motion: reduce){.hero h1{animation:none;transition:none}}
 
 /* role clarity and "more work" list */
 .myrole{margin-top:1rem;font-size:.98rem;color:var(--ink)}
@@ -340,3 +335,26 @@ p{max-width:58ch}
 .story p{color:var(--muted);font-size:1.06rem;margin-top:1rem}
 .story .sub-head + p{margin-top:1.2rem}
 .metric b em{display:block;font-style:normal;font-size:.5em;margin-bottom:.15rem}
+/* Pop-up video player (nav.js) */
+html.player-open{overflow:hidden}
+.player{margin:auto;padding:0;border:0;background:none;max-width:none;max-height:none;overflow:visible;color:var(--ink)}
+.player::backdrop{background:rgba(8,7,6,.88);backdrop-filter:blur(4px)}
+.player-box{background:#000;border-radius:16px;overflow:hidden}
+.player-box iframe{display:block;width:100%;height:100%;border:0}
+.player.ig .player-box{width:min(400px,92vw);height:min(80vh,820px);background:#fff}
+.player.tall .player-box{height:min(80vh,760px);aspect-ratio:9/16;max-width:92vw}
+.player.wide .player-box{width:min(1000px,92vw);aspect-ratio:16/9}
+.player-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.9rem}
+.player-out{color:var(--muted);font-size:.95rem}
+.player-out:hover{color:var(--ink)}
+.player-close{font:inherit;font-weight:600;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:.55rem 1.2rem;cursor:pointer}
+.player-close:hover{border-color:var(--accent)}
+/* "Next project" card at the bottom of each project page */
+.next-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(1rem,3vw,2rem);padding:clamp(.9rem,2vw,1.2rem);padding-right:clamp(1.1rem,2.5vw,1.8rem);background:var(--surface);border:1px solid var(--line);border-radius:22px;transition:border-color .2s}
+.next-card img{width:clamp(76px,12vw,132px);aspect-ratio:1;object-fit:cover;border-radius:14px}
+.next-card small{display:block;color:var(--accent);font-size:.9rem;font-weight:600;margin-bottom:.35rem}
+.next-title{display:block;font-family:var(--display);font-weight:700;font-size:clamp(1.35rem,4vw,3rem);letter-spacing:-.02em;line-height:1.05;font-variation-settings:"ROND" 50;transition:font-variation-settings .3s ease-out}
+.next-go{display:grid;place-items:center;width:clamp(46px,6vw,64px);aspect-ratio:1;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);font-size:clamp(1.2rem,2.4vw,1.6rem);transition:background .2s,color .2s,transform .2s}
+.next-card:hover,.next-card:focus-visible{border-color:var(--accent)}
+.next-card:hover .next-title{font-variation-settings:"ROND" 100}
+.next-card:hover .next-go,.next-card:active .next-go{background:var(--accent);color:var(--bg);transform:translateX(4px)}
