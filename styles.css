@@ -358,3 +358,10 @@ html.player-open{overflow:hidden}
 .next-card:hover,.next-card:focus-visible{border-color:var(--accent)}
 .next-card:hover .next-title{font-variation-settings:"ROND" 100}
 .next-card:hover .next-go,.next-card:active .next-go{background:var(--accent);color:var(--bg);transform:translateX(4px)}
+/* Swipeable reel strip (nav.js drives the movement instead of the CSS animation) */
+.marquee.swipe{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.marquee.swipe .track{animation:none;will-change:transform}
+.marquee.swipe.dragging{cursor:grabbing}
+.marquee.swipe.dragging .reel{pointer-events:none}
+/* Reading progress bar under the nav */
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}

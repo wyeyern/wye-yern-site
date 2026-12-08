@@ -131,3 +131,91 @@ document.addEventListener("keydown", function (e) {
     dialog.showModal();
   });
 })();
+
+// Reel strip: drifts on its own like before, and can be dragged (mouse) or swiped (touch).
+// A drag doesn't count as a tap on a reel. With reduced motion on, the CSS fallback
+// (a plain scrollable row) is left alone.
+(function () {
+  var strip = document.querySelector(".marquee[data-swipe]");
+  if (!strip || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var track = strip.querySelector(".track");
+  var x = 0, loop = 1, speed = 0, last = performance.now(), resumeAt = 0, hover = false;
+  var down = false, dragging = false, startX = 0, startPos = 0, moved = 0;
+
+  function measure() {
+    // The track holds two copies of the reels, so one copy plus one gap is a full loop.
+    var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    loop = track.scrollWidth / 2 + gap / 2;
+    speed = loop / ((parseFloat(getComputedStyle(strip).getPropertyValue("--dur")) || 60) * 1000);
+  }
+  function wrap() {
+    if (x <= -loop) { x += loop; startPos += loop; }
+    else if (x > 0) { x -= loop; startPos -= loop; }
+  }
+  function frame(now) {
+    var dt = Math.min(now - last, 50);
+    last = now;
+    if (!down && !hover && now > resumeAt) x -= speed * dt;
+    wrap();
+    track.style.transform = "translate3d(" + x + "px,0,0)";
+    requestAnimationFrame(frame);
+  }
+
+  strip.classList.add("swipe");
+  track.querySelectorAll("img, a").forEach(function (el) { el.setAttribute("draggable", "false"); });
+  measure();
+  window.addEventListener("resize", measure);
+  window.addEventListener("load", measure);
+
+  strip.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0) return;
+    down = true; dragging = false; moved = 0; startX = e.clientX; startPos = x;
+  });
+  strip.addEventListener("pointermove", function (e) {
+    if (!down) return;
+    var dx = e.clientX - startX;
+    moved = Math.max(moved, Math.abs(dx));
+    if (!dragging && moved > 6) {
+      // Only take over the pointer once it's clearly a drag, so plain taps still open the reel.
+      dragging = true;
+      strip.setPointerCapture(e.pointerId);
+      strip.classList.add("dragging");
+    }
+    if (dragging) { x = startPos + dx; wrap(); }
+  });
+  function release() {
+    if (!down) return;
+    down = false;
+    strip.classList.remove("dragging");
+    resumeAt = performance.now() + 1500;
+  }
+  strip.addEventListener("pointerup", release);
+  strip.addEventListener("pointercancel", release);
+  strip.addEventListener("click", function (e) {
+    if (moved > 6) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  strip.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hover = true; });
+  strip.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { hover = false; release(); } });
+
+  requestAnimationFrame(frame);
+})();
+
+// Reading progress: a thin bar along the bottom of the nav fills as you scroll down the page.
+(function () {
+  var nav = document.querySelector(".nav");
+  if (!nav) return;
+  var bar = document.createElement("div");
+  bar.className = "progress";
+  bar.setAttribute("aria-hidden", "true");
+  nav.appendChild(bar);
+  var queued = false;
+  function update() {
+    queued = false;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ")";
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  update();
+})();
