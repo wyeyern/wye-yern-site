@@ -219,3 +219,22 @@ document.addEventListener("keydown", function (e) {
   window.addEventListener("resize", queue);
   update();
 })();
+
+// Page transitions: when "Next project" is clicked, its title glides into the next page's heading.
+// Only one element per page may carry the "page-title" name, so this page's own heading gives it up.
+(function () {
+  document.addEventListener("click", function (e) {
+    var card = e.target.closest(".next-card");
+    if (!card || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var h1 = document.querySelector(".chapter h1, .about h1");
+    if (h1) h1.style.viewTransitionName = "none";
+    card.querySelector(".next-title").style.viewTransitionName = "page-title";
+  });
+  // Coming back with the Back button restores the page as it was; put the names back.
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    document.querySelectorAll("[style*='view-transition-name']").forEach(function (el) {
+      el.style.viewTransitionName = "";
+    });
+  });
+})();

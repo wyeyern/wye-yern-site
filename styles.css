@@ -365,3 +365,13 @@ html.player-open{overflow:hidden}
 .marquee.swipe.dragging .reel{pointer-events:none}
 /* Reading progress bar under the nav */
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+/* Smooth page changes (cross-document view transitions; browsers without support just switch pages) */
+@view-transition{navigation:auto}
+.nav{view-transition-name:site-nav}
+.chapter h1,.about h1{view-transition-name:page-title}
+::view-transition-old(root){animation:vt-out .18s ease-in both}
+::view-transition-new(root){animation:vt-in .38s cubic-bezier(.2,.7,.2,1) both}
+::view-transition-group(page-title){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion: reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
