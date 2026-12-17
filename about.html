@@ -22,6 +22,7 @@
 <meta name="theme-color" content="#0e0d0b">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://wyeyern.com/#person","name":"Wye Yern Ng","alternateName":"Wye Yern","url":"https://wyeyern.com/","image":"https://wyeyern.com/images/about.jpg","jobTitle":["Content Producer","Videographer"],"description":"Content producer and videographer in Sydney, with a background in SEO.","address":{"@type":"PostalAddress","addressLocality":"Sydney","addressRegion":"NSW","addressCountry":"AU"},"alumniOf":{"@type":"CollegeOrUniversity","name":"UNSW Sydney","url":"https://www.unsw.edu.au/"},"knowsAbout":["Content production","Videography","Video editing","Short-form video","Search engine optimisation","Generative engine optimisation"],"sameAs":["https://www.instagram.com/wyeyern/","https://www.linkedin.com/in/wyeyern/","https://www.tiktok.com/@wyeyern0"]},{"@type":"Organization","@id":"https://wyeyern.com/#san","name":"Subtle Asian Network","alternateName":"SAN","foundingDate":"2021-05","founder":{"@id":"https://wyeyern.com/#person"},"url":"https://wyeyern.com/work/subtle-asian-network","sameAs":["https://www.instagram.com/subtleasiannetwork/"]}]}</script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Wye Yern Ng: a one-minute intro","description":"Wye Yern Ng, a content producer in Sydney, introduces himself and the work he makes, from shows and events to travel.","thumbnailUrl":"https://wyeyern.com/images/intro-poster.jpg","uploadDate":"2026-12-18","duration":"PT58S","contentUrl":"https://wyeyern.com/media/intro.mp4","creator":{"@id":"https://wyeyern.com/#person"}}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <link rel="preload" href="fonts/Allo-site.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -47,7 +48,10 @@
   <div class="wrap page-top"><a class="back" href="index.html">← Home</a></div>
   <section class="about" style="border-top:0;padding-top:2rem">
     <div class="wrap">
-      <figure><img src="images/hero.jpg" alt="Wye Yern on a rooftop with the city skyline behind him"></figure>
+      <figure class="intro-video">
+        <video src="media/intro.mp4" poster="images/intro-poster.jpg" preload="none" playsinline controls aria-label="My one-minute intro video"></video>
+        <button type="button" class="play-badge" hidden><span class="play-icon" aria-hidden="true"></span>Watch my intro <small>1 min</small></button>
+      </figure>
       <div data-focus="desktop">
         <h1>Hi, I'm Wye Yern.</h1>
         <p>I'm a content producer in Sydney, and I usually start with the big idea. I picture the moment or the feeling first, then work backwards to figure out how we get there.</p>

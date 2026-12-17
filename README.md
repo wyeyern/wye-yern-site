@@ -15,6 +15,7 @@ fonts/          Allo by Josh Puckett (free, SIL Open Font License, see fonts/OFL
                 and weights the site uses. AlloVariable.woff2 is the full original
 images/         photos used on the site
 images/share/   the preview cards shown when a page is shared on LinkedIn, iMessage and so on
+media/          video files (intro.mp4 is the one-minute intro on the homepage and About page)
 favicon.*       browser-tab icons
 sitemap.xml     list of pages for search engines (update it when you add a page)
 vercel.json     Vercel settings (clean URLs, image caching)
